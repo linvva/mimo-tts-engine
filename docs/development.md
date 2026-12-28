@@ -10,6 +10,7 @@
 - Jetpack Compose BOM `2026.06.01`
 - Material 3 `1.5.0-alpha23`
 - DataStore Preferences `1.2.0`
+- AndroidX Media3 Common `1.11.2`（Sonic）
 - OkHttp `5.3.2`
 - kotlinx.serialization JSON `1.9.0`
 - kotlinx.coroutines Android `1.10.2`
@@ -189,7 +190,9 @@ versionName        versionCode   Git tag
 - 使用 Mimo 流式 SSE。
 - 请求 `audio.format = "pcm16"`。
 - 读取 `choices[0].delta.audio.data`。
-- 解码 base64 后通过 Android `SynthesisCallback.audioAvailable()` 输出。
+- 系统 TTS 和页内试听都以 1× 请求 MiMo，保留音色和风格提示词。系统 TTS 将引擎语速乘以 `(speechRate / 100f).coerceIn(0.5f, 2f)`，试听只使用引擎语速。
+- 解码后的 PCM16 由每次请求独立的 Media3 Sonic 处理器流式变速，保持音高。正常结束时输出尾音，取消时丢弃剩余音频。1× 和本地纯符号停顿直接输出。
+- 系统通过 `SynthesisCallback.audioAvailable()` 接收音频，页内试听使用 `AudioTrack`。
 
 本地 HTTP 路径：
 

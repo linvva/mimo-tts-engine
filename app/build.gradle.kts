@@ -77,6 +77,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.media3.common)
     implementation(libs.haze)
     implementation(libs.haze.blur)
     implementation(libs.haze.glass)

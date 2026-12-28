@@ -3,6 +3,7 @@ package io.github.linvva.mimottsengine.network
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
 import io.github.linvva.mimottsengine.data.TtsSettings
+import io.github.linvva.mimottsengine.tts.synthesizeForPlayback
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -14,6 +15,7 @@ import org.junit.Test
 import java.net.InetSocketAddress
 import java.net.SocketTimeoutException
 import java.io.ByteArrayOutputStream
+import java.util.Base64
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -107,6 +109,35 @@ class MimoTtsClientTest {
                 release.countDown()
                 assertEquals(listOf<Byte>(1, 2, 3, 4), withTimeout(2000) { result.await() })
             } finally { release.countDown() }
+        }
+    }
+
+    @Test fun localSpeedEmitsAudioBeforeTheUpstreamFinishes() = runBlocking {
+        val first = CompletableDeferred<Unit>()
+        val release = CountDownLatch(1)
+        val data = Base64.getEncoder().encodeToString(ByteArray(7680))
+        Upstream { exchange ->
+            exchange.sse()
+            exchange.responseBody.write(audio.replace("AQIDBA==", data).toByteArray())
+            exchange.responseBody.flush()
+            release.await(5, TimeUnit.SECONDS)
+            exchange.responseBody.write("data: [DONE]\n\n".toByteArray())
+        }.use { upstream ->
+            val result = async {
+                val pcm = ByteArrayOutputStream()
+                upstream.client().synthesizeForPlayback("流式调速", settings) {
+                    pcm.write(it)
+                    first.complete(Unit)
+                }
+                pcm.size()
+            }
+            try {
+                withTimeout(3000) { first.await() }
+                assertFalse(result.isCompleted)
+            } finally {
+                release.countDown()
+            }
+            assertEquals(5120, result.await())
         }
     }
 
