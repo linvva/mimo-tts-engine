@@ -23,6 +23,7 @@ import io.github.linvva.mimottsengine.http.LocalTtsHttpService
 import io.github.linvva.mimottsengine.network.MimoTtsClient
 import io.github.linvva.mimottsengine.tts.TtsAudioConfig
 import io.github.linvva.mimottsengine.tts.isSymbolOnlyText
+import io.github.linvva.mimottsengine.tts.synthesizeForPlayback
 import io.github.linvva.mimottsengine.ui.MimoTtsApp
 import io.github.linvva.mimottsengine.ui.theme.MimoTtsTheme
 import kotlinx.coroutines.CancellationException
@@ -155,7 +156,7 @@ class MainActivity : ComponentActivity() {
                 testAudioTrack = track
 
                 track.play()
-                mimoTtsClient.synthesize(text, settings) { bytes ->
+                mimoTtsClient.synthesizeForPlayback(text, settings) { bytes ->
                     track.write(bytes, 0, bytes.size)
                 }
                 onResult("测试朗读完成。", false)

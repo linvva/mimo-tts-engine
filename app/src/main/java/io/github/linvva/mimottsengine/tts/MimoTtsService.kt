@@ -71,7 +71,7 @@ class MimoTtsService : TextToSpeechService() {
                 withContext(Dispatchers.IO + job) {
                     val settings = settingsRepository.settings.first()
                     val effectiveSettings = settings.copy(
-                        speed = (settings.speed * request.speechRateFactor()).coerceIn(MIN_SPEED, MAX_SPEED),
+                        speed = systemSpeechSpeed(settings.speed, request.speechRate),
                     )
                     Log.i(TAG, "Effective speech speed: ${effectiveSettings.speed}")
                     val startResult = callback.start(
@@ -83,7 +83,7 @@ class MimoTtsService : TextToSpeechService() {
                         Log.w(TAG, "SynthesisCallback.start failed: $startResult")
                         return@withContext
                     }
-                    client.synthesize(
+                    client.synthesizeForPlayback(
                         text = text,
                         settings = effectiveSettings,
                         onEvent = { event -> logMimoEvent(event) },
@@ -181,8 +181,6 @@ class MimoTtsService : TextToSpeechService() {
         private const val KEEP_ALIVE_NOTIFICATION_ID = 1001
         private const val KEEP_ALIVE_RELEASE_DELAY_MS = 30_000L
         private const val NOTIFICATION_CHANNEL_ID = "mimo_tts_playback"
-        private const val MIN_SPEED = 0.6f
-        private const val MAX_SPEED = 1.4f
     }
 
     private fun beginKeepAlive() {
@@ -274,7 +272,3 @@ private val Locale.iso3LanguageCode: String
 
 private val Locale.iso3CountryCode: String
     get() = getISO3Country()
-
-private fun SynthesisRequest.speechRateFactor(): Float {
-    return (speechRate / 100f).coerceIn(0.5f, 2.0f)
-}

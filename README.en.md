@@ -58,6 +58,8 @@ The API key, voice, speed, and prompt are saved locally in DataStore. Changing a
 2. Select `Mimo TTS Engine` as the preferred engine.
 3. Choose system TTS in your reader app.
 
+System TTS adjusts speed locally while preserving pitch. The engine speed (0.6–1.4×) multiplies the rate requested by Android (limited to 0.5–2×). For example, 1.2× in the engine and 1.5× in the reader give a target of 1.8×. Leave the engine at 1.0× to control speed from the reader alone. Changes apply to the next synthesis request.
+
 ### Connect Legado
 
 1. Open the app's HTTP tab and start the local service.
