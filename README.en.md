@@ -81,7 +81,7 @@ System TTS synthesis and the HTTP service use foreground notifications. Add the 
 
 ## Development
 
-The source targets `0.2.2` (`versionCode=9`). Open the repository root in Android Studio and complete Gradle Sync before running.
+The source targets `0.2.3` (`versionCode=10`). Open the repository root in Android Studio and complete Gradle Sync before running.
 
 ```bash
 ./gradlew :app:assembleDebug

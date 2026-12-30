@@ -24,8 +24,8 @@
 - `minSdk`: `30`
 - `targetSdk`: `37`
 - `compileSdk`: `37`
-- `versionName`: `0.2.2`
-- `versionCode`: `9`
+- `versionName`: `0.2.3`
+- `versionCode`: `10`
 
 默认音频参数：
 
@@ -117,8 +117,8 @@ GitHub Actions 发布使用仓库 Secrets：
 Release workflow 显式安装 `platform-tools`，不安装已不可用的旧 `tools` 包，由 tag 触发：
 
 ```bash
-git tag -a v0.2.2 -m "v0.2.2"
-git push origin v0.2.2
+git tag -a v0.2.3 -m "v0.2.3"
+git push origin v0.2.3
 ```
 
 流程：
@@ -129,7 +129,7 @@ git push origin v0.2.2
 4. 创建 GitHub Release。
 5. tag 中包含 `-beta.` 时自动标记为 pre-release。
 
-当前目标为稳定版：Tag 和 Release 标题为 `v0.2.2`，签名 APK 为 `mimo-tts-engine-v0.2.2.apk`，不标记 pre-release。版本代码修改不等于已提交、推送、创建 Tag 或发布；这些操作在实际发布时执行。
+当前稳定版的 Tag 和 Release 标题为 `v0.2.3`，签名 APK 为 `mimo-tts-engine-v0.2.3.apk`。
 
 注意：workflow 必须先合入 `main`，再推送 tag。tag 只会运行该 tag 所在 commit 中已经存在的 workflow。
 
@@ -158,6 +158,7 @@ versionName        versionCode   Git tag
 0.2.0             7             v0.2.0
 0.2.1             8             v0.2.1
 0.2.2             9             v0.2.2
+0.2.3             10            v0.2.3
 ```
 
 ## 开发规范

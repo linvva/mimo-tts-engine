@@ -81,7 +81,7 @@ AAC 为 24 kHz、单声道、64 kbps 的有损编码。生成中时长可能未�
 
 ## 开发
 
-当前源码目标版本为 `0.2.2`（`versionCode=9`）。使用 Android Studio 打开仓库根目录，完成 Gradle Sync 后运行。
+当前源码目标版本为 `0.2.3`（`versionCode=10`）。使用 Android Studio 打开仓库根目录，完成 Gradle Sync 后运行。
 
 ```bash
 ./gradlew :app:assembleDebug
